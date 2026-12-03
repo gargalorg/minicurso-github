@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#41405e" />
+  <meta name="description" content="Minicurso interativo sobre GitHub, com navegação por módulos, demonstrações e atividades." />
+  <title>GitHub // Mini Curso</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="boot-screen" id="bootScreen" aria-hidden="true">
+    <div class="boot-grid"></div>
+    <div class="boot-core">
+      <div class="boot-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.084-.73.084-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.466-1.333-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.125-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.29-1.552 3.296-1.23 3.296-1.23.653 1.653.243 2.873.12 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.806 5.622-5.48 5.92.43.37.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .323.216.697.825.578C20.565 22.092 24 17.595 24 12.297c0-6.627-5.373-12-12-12" />
+        </svg>
+      </div>
+      <p class="boot-kicker">GITHUB // MINI CURSO</p>
+      <h1>INICIALIZANDO<br><span>INTERFACE DE APRENDIZAGEM</span></h1>
+      <div class="boot-readout">
+        <div class="boot-line"><span>CORE</span><b>ONLINE</b></div>
+        <div class="boot-line"><span>MODULES</span><b id="bootModule">00 / 08</b></div>
+        <div class="boot-line"><span>UI MODE</span><b>INTERACTIVE</b></div>
+      </div>
+      <div class="boot-bar" aria-label="Carregando apresentação"><span id="bootFill"></span></div>
+      <p class="boot-note" id="bootNote">preparando módulos...</p>
+      <button class="enter-btn" id="enterBtn" type="button">ENTRAR NO CURSO</button>
+    </div>
+  </div>
+
+  <div class="site-shell" id="siteShell">
+    <div class="noise" aria-hidden="true"></div>
+    <div class="scanline" aria-hidden="true"></div>
+
+    <header class="topbar" aria-label="Cabeçalho do curso">
+      <a class="brand" href="#hero" aria-label="Início do minicurso">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.084-.73.084-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.466-1.333-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.125-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.29-1.552 3.296-1.23 3.296-1.23.653 1.653.243 2.873.12 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.806 5.622-5.48 5.92.43.37.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .323.216.697.825.578C20.565 22.092 24 17.595 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        </span>
+        <span>GITHUB</span>
+      </a>
+
+      <div class="topbar-status">
+        <span class="status-dot"></span>
+        <span id="moduleLabel">MÓDULO 01</span>
+        <span class="status-divider">/</span>
+        <span id="progressLabel">0%</span>
+      </div>
+
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Abrir navegação" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="side-nav" id="sideNav" aria-label="Navegação do curso">
+      <div class="nav-track" id="navTrack"></div>
+      <a href="#hero" class="nav-dot is-active" data-section="hero"><span>01</span></a>
+      <a href="#what" class="nav-dot" data-section="what"><span>02</span></a>
+      <a href="#interface" class="nav-dot" data-section="interface"><span>03</span></a>
+      <a href="#collab" class="nav-dot" data-section="collab"><span>04</span></a>
+      <a href="#tools" class="nav-dot" data-section="tools"><span>05</span></a>
+      <a href="#facts" class="nav-dot" data-section="facts"><span>06</span></a>
+      <a href="#git" class="nav-dot" data-section="git"><span>07</span></a>
+      <a href="#mission" class="nav-dot" data-section="mission"><span>08</span></a>
+    </nav>
+
+    <main>
+      <section class="hero section" id="hero" data-module="01">
+        <div class="hero-lines" aria-hidden="true"></div>
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow"><span>01</span> GITHUB // MINI CURSO</p>
+            <h1>ENTENDA O<br><strong>GITHUB</strong><br><em>NA PRÁTICA.</em></h1>
+            <p class="hero-text">Uma apresentação guiada por interface, exemplos visuais e pequenas missões. O foco aqui é o GitHub como plataforma.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#what">COMEÇAR MÓDULO 01</a>
+              <a class="btn btn-ghost" href="#interface">VER DEMONSTRAÇÃO</a>
+            </div>
+          </div>
+
+          <div class="hero-console reveal delay-1">
+            <div class="console-head">
+              <div><span class="window-dot red"></span><span class="window-dot yellow"></span><span class="window-dot green"></span></div>
+              <span>COURSE_OS // github</span>
+              <span>08:00</span>
+            </div>
+            <div class="console-body">
+              <div class="console-cat" aria-hidden="true">
+                <svg viewBox="0 0 180 180" role="img">
+                  <circle cx="90" cy="90" r="80" class="cat-ring" />
+                  <path d="M54 72 44 36l30 20c10-5 22-8 32-8s22 3 32 8l30-20-10 36c7 8 11 18 11 29 0 34-28 57-63 57s-63-23-63-57c0-11 4-21 11-29Z" class="cat-head" />
+                  <circle cx="72" cy="90" r="7" class="cat-eye" />
+                  <circle cx="108" cy="90" r="7" class="cat-eye" />
+                  <path d="M81 110c6 5 12 5 18 0" class="cat-mouth" />
+                </svg>
+              </div>
+              <div class="console-readouts">
+                <p><span>IDENTIDADE</span><b>MONA / OCTOCAT</b></p>
+                <p><span>PLATAFORMA</span><b>COLLABORATIVE</b></p>
+                <p><span>FOCO</span><b>REPOSITÓRIOS + COMUNIDADE</b></p>
+                <p><span>STATUS</span><b class="accent-text">READY TO EXPLORE</b></p>
+              </div>
+              <div class="console-cursor"></div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-hint"><span></span> role para continuar</div>
+      </section>
+
+      <section class="section intro-section" id="what" data-module="02">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow"><span>02</span> CONCEITO</p>
+              <h2>O que existe<br><strong>dentro do GitHub?</strong></h2>
+            </div>
+            <p class="section-note">Pense no GitHub como um espaço onde código, documentação e colaboração ficam organizados em torno de projetos.</p>
+          </div>
+
+          <div class="concept-map">
+            <article class="map-card reveal">
+              <span class="map-index">A</span>
+              <h3>REPOSITÓRIO</h3>
+              <p>Casa do projeto. Guarda arquivos, documentação, histórico e recursos de colaboração.</p>
+              <span class="map-tag">BASE</span>
+            </article>
+            <article class="map-card offset reveal delay-1">
+              <span class="map-index">B</span>
+              <h3>COMUNIDADE</h3>
+              <p>Issues, discussões, reviews e contribuições conectam pessoas ao mesmo projeto.</p>
+              <span class="map-tag">PESSOAS</span>
+            </article>
+            <article class="map-card reveal delay-2">
+              <span class="map-index">C</span>
+              <h3>PORTFÓLIO</h3>
+              <p>O perfil mostra projetos, contribuições e como você apresenta seu trabalho.</p>
+              <span class="map-tag">IDENTIDADE</span>
+            </article>
+          </div>
+
+          <div class="signal-strip reveal">
+            <span>GITHUB</span><i></i><span>REPOSITÓRIO</span><i></i><span>COLABORAÇÃO</span><i></i><span>OPEN SOURCE</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section interface-section" id="interface" data-module="03">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow"><span>03</span> VISÃO GERAL</p>
+              <h2>Entre no GitHub<br><strong>e saiba onde olhar.</strong></h2>
+            </div>
+            <div class="counter-chip"><span id="carouselCounter">01</span> / 04</div>
+          </div>
+
+          <div class="demo-stage reveal">
+            <div class="demo-topline"><span>DEMO_VIEWER</span><span id="demoTitle">PERFIL</span></div>
+            <div class="demo-window">
+              <div class="mock-browser-bar">
+                <span class="browser-pill"></span>
+                <div class="browser-url">github.com / usuario</div>
+                <span class="browser-dot"></span>
+              </div>
+              <div class="mock-screen" id="mockScreen"></div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="round-btn" id="prevSlide" type="button" aria-label="Demonstração anterior">←</button>
+            <div class="carousel-tabs" id="carouselTabs" role="tablist" aria-label="Demonstrações">
+              <button type="button" class="carousel-tab is-active" data-slide="0" role="tab">PERFIL</button>
+              <button type="button" class="carousel-tab" data-slide="1" role="tab">REPOSITÓRIO</button>
+              <button type="button" class="carousel-tab" data-slide="2" role="tab">ISSUE</button>
+              <button type="button" class="carousel-tab" data-slide="3" role="tab">PULL REQUEST</button>
+            </div>
+            <button class="round-btn" id="nextSlide" type="button" aria-label="Próxima demonstração">→</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section collab-section" id="collab" data-module="04">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow"><span>04</span> COLABORAÇÃO</p>
+              <h2>O projeto ganha<br><strong>movimento.</strong></h2>
+            </div>
+            <p class="section-note">O ponto forte do GitHub aparece quando várias pessoas conseguem acompanhar, discutir e revisar um mesmo projeto.</p>
+          </div>
+
+          <div class="flow-board">
+            <div class="flow-line" aria-hidden="true"></div>
+            <article class="flow-node reveal">
+              <span>01</span>
+              <div class="flow-icon">◎</div>
+              <h3>ISSUE</h3>
+              <p>Registrar um bug, ideia ou tarefa.</p>
+            </article>
+            <article class="flow-node reveal delay-1">
+              <span>02</span>
+              <div class="flow-icon">⌁</div>
+              <h3>DISCUSSÃO</h3>
+              <p>Contextualizar o problema e alinhar a solução.</p>
+            </article>
+            <article class="flow-node reveal delay-2">
+              <span>03</span>
+              <div class="flow-icon">↗</div>
+              <h3>PULL REQUEST</h3>
+              <p>Apresentar a mudança para revisão.</p>
+            </article>
+            <article class="flow-node reveal delay-3">
+              <span>04</span>
+              <div class="flow-icon">✓</div>
+              <h3>REVIEW</h3>
+              <p>Comentar, aprovar e decidir o próximo passo.</p>
+            </article>
+          </div>
+
+          <div class="tip-card reveal">
+            <div class="tip-badge">REGRA PRÁTICA</div>
+            <p>Uma Issue descreve o que precisa ser resolvido. Um Pull Request mostra a alteração proposta. A revisão conecta os dois.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section tools-section" id="tools" data-module="05">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow"><span>05</span> ECOSSISTEMA</p>
+              <h2>Mais do que código.<br><strong>Um conjunto de ferramentas.</strong></h2>
+            </div>
+            <p class="section-note">Nesta apresentação, o foco fica no que pode ser percebido diretamente pela interface do GitHub.</p>
+          </div>
+
+          <div class="tools-grid">
+            <article class="tool-card reveal">
+              <div class="tool-top"><span>01</span><span class="mini-icon">★</span></div>
+              <h3>STARS</h3>
+              <p>Marque projetos de interesse e encontre referências depois.</p>
+              <span class="tool-foot">DESCOBRIR</span>
+            </article>
+            <article class="tool-card reveal delay-1">
+              <div class="tool-top"><span>02</span><span class="mini-icon">⑂</span></div>
+              <h3>FORKS</h3>
+              <p>Crie uma cópia de um repositório para trabalhar a partir dela.</p>
+              <span class="tool-foot">CONTRIBUIR</span>
+            </article>
+            <article class="tool-card reveal delay-2">
+              <div class="tool-top"><span>03</span><span class="mini-icon">▣</span></div>
+              <h3>PROJECTS</h3>
+              <p>Organize trabalho, tarefas e fluxo de execução.</p>
+              <span class="tool-foot">PLANEJAR</span>
+            </article>
+            <article class="tool-card reveal delay-3">
+              <div class="tool-top"><span>04</span><span class="mini-icon">⚙</span></div>
+              <h3>ACTIONS</h3>
+              <p>Automatize verificações, testes, builds e outros fluxos.</p>
+              <span class="tool-foot">AUTOMATIZAR</span>
+            </article>
+            <article class="tool-card wide reveal">
+              <div>
+                <div class="tool-top"><span>05</span><span class="mini-icon">↗</span></div>
+                <h3>PAGES</h3>
+                <p>Publique uma página web vinculada a um repositório.</p>
+              </div>
+              <a class="tool-link" href="https://pages.github.com/" target="_blank" rel="noreferrer">ABRIR REFERÊNCIA <span>↗</span></a>
+            </article>
+            <article class="tool-card wide reveal delay-1">
+              <div>
+                <div class="tool-top"><span>06</span><span class="mini-icon">AI</span></div>
+                <h3>COPILOT</h3>
+                <p>Recursos de IA voltados para apoiar tarefas de desenvolvimento.</p>
+              </div>
+              <span class="tool-link muted">VISÃO GERAL</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section facts-section" id="facts" data-module="06">
+        <div class="container facts-layout">
+          <div class="facts-copy reveal">
+            <p class="eyebrow"><span>06</span> CURIOSIDADES</p>
+            <h2>Alguns dados<br><strong>para lembrar.</strong></h2>
+            <p>Use esta parte no fim da apresentação para conectar o conteúdo a histórias e referências reais do ecossistema GitHub.</p>
+          </div>
+          <div class="facts-stack">
+            <article class="fact reveal">
+              <span class="fact-n">01</span>
+              <div><strong>2018</strong><p>A Microsoft anunciou a aquisição do GitHub por US$ 7,5 bilhões em ações.</p></div>
+            </article>
+            <article class="fact reveal delay-1">
+              <span class="fact-n">02</span>
+              <div><strong>Mona</strong><p>O mascote oficial do GitHub é Mona the Octocat. O Invertocat é o pictograma principal da marca.</p></div>
+            </article>
+            <article class="fact reveal delay-2">
+              <span class="fact-n">03</span>
+              <div><strong>Open Source</strong><p>Projetos públicos permitem que pessoas de lugares diferentes acompanhem e contribuam conforme as regras do projeto.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section git-section" id="git" data-module="07">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow"><span>07</span> GIT // MÓDULO EXTRA</p>
+              <h2>Agora, somente<br><strong>GIT.</strong></h2>
+            </div>
+            <p class="section-note">Git é o sistema de controle de versão. Neste módulo, o foco é entender o fluxo local e os principais comandos usados para acompanhar alterações.</p>
+          </div>
+
+          <div class="git-terminal reveal">
+            <div class="git-terminal-head"><span>GIT // LOCAL_WORKSPACE</span><span>VERSION CONTROL</span></div>
+            <div class="git-terminal-body">
+              <div class="git-prompt"><span>$</span> git status</div>
+              <p>On branch <b>main</b></p>
+              <p class="git-warn">Changes not staged for commit</p>
+              <div class="git-file"><span>modified:</span><b> index.html</b></div>
+              <div class="git-file"><span>modified:</span><b> styles.css</b></div>
+            </div>
+          </div>
+
+          <div class="git-flow reveal">
+            <div class="git-flow-line" aria-hidden="true"></div>
+            <article class="git-step">
+              <span class="git-step-no">01</span>
+              <div class="git-command">git init</div>
+              <h3>INICIAR</h3>
+              <p>Cria um repositório Git dentro da pasta atual.</p>
+            </article>
+            <article class="git-step">
+              <span class="git-step-no">02</span>
+              <div class="git-command">git add</div>
+              <h3>PREPARAR</h3>
+              <p>Coloca as alterações escolhidas na área de staging.</p>
+            </article>
+            <article class="git-step">
+              <span class="git-step-no">03</span>
+              <div class="git-command">git commit</div>
+              <h3>REGISTRAR</h3>
+              <p>Cria um ponto no histórico com uma mensagem.</p>
+            </article>
+            <article class="git-step">
+              <span class="git-step-no">04</span>
+              <div class="git-command">git log</div>
+              <h3>CONSULTAR</h3>
+              <p>Mostra os commits e ajuda a acompanhar o histórico.</p>
+            </article>
+          </div>
+
+          <div class="git-command-grid reveal">
+            <article class="git-command-card">
+              <span>VER O ESTADO</span>
+              <code>git status</code>
+              <p>Mostra arquivos modificados, preparados e ainda não rastreados.</p>
+            </article>
+            <article class="git-command-card">
+              <span>COMPARAR</span>
+              <code>git diff</code>
+              <p>Mostra diferenças entre versões e alterações ainda não registradas.</p>
+            </article>
+            <article class="git-command-card">
+              <span>CRIAR RAMO</span>
+              <code>git switch -c nova-funcao</code>
+              <p>Cria uma nova branch e já muda o contexto de trabalho.</p>
+            </article>
+            <article class="git-command-card">
+              <span>UNIR ALTERAÇÕES</span>
+              <code>git merge nova-funcao</code>
+              <p>Integra o histórico de uma branch na branch atual.</p>
+            </article>
+          </div>
+
+          <div class="git-mini-rule reveal">
+            <span>FLUXO BÁSICO</span>
+            <strong>ALTERAR</strong><i>→</i><strong>STATUS</strong><i>→</i><strong>ADD</strong><i>→</i><strong>COMMIT</strong><i>→</i><strong>LOG</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section mission-section" id="mission" data-module="08">
+        <div class="container mission-card reveal">
+          <div class="mission-top">
+            <span>FINAL_MISSION</span>
+            <span>08 / 08</span>
+          </div>
+          <div class="mission-body">
+            <div>
+              <p class="eyebrow"><span>PLAY</span> ATIVIDADE</p>
+              <h2>Crie o seu primeiro<br><strong>repositório.</strong></h2>
+              <p>Use cinco minutos para abrir um repositório público, adicionar uma descrição e escrever um README curto sobre um projeto seu.</p>
+            </div>
+            <div class="mission-checklist">
+              <div><span>01</span><b>REPOSITÓRIO</b><em>feito</em></div>
+              <div><span>02</span><b>README</b><em>feito</em></div>
+              <div><span>03</span><b>ISSUE</b><em>opcional</em></div>
+              <div><span>04</span><b>LINK</b><em>compartilhar</em></div>
+            </div>
+          </div>
+          <div class="mission-actions">
+            <a class="btn btn-primary" href="https://github.com/new" target="_blank" rel="noreferrer">CRIAR REPOSITÓRIO</a>
+            <a class="btn btn-ghost" href="https://github.com/about" target="_blank" rel="noreferrer">CONHECER O GITHUB</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><span>GITHUB // MINI CURSO</span><small>Apresentação interativa</small></div>
+      <div><span>REFERÊNCIAS</span><a href="https://brand.github.com/" target="_blank" rel="noreferrer">Brand Toolkit</a><a href="https://github.com/about.html" target="_blank" rel="noreferrer">About GitHub</a><a href="https://docs.github.com/" target="_blank" rel="noreferrer">Docs</a></div>
+      <div><span>STATUS</span><strong class="footer-online"><i></i> ONLINE</strong></div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
